@@ -1,11 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Conheça o Patas do Bem, uma ONG dedicada ao resgate, cuidado e adoção responsável de animais.">
-<title>Patas do Bem | Amor que transforma vidas</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conheça o Patas do Bem, uma ONG dedicada ao resgate, cuidado e adoção responsável de animais.">
+  <title>Patas do Bem | Amor que transforma vidas</title>
   <link rel="stylesheet" href="style.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <header class="cabecalho">
@@ -69,14 +71,13 @@
       <div class="onda" aria-hidden="true"></div>
     </section>
 
-    <section class="numeros" aria-label="Nosso impacto ilustrativo">
+    <section class="numeros" aria-label="Nosso impacto">
       <div class="container numeros-grid">
         <div><strong>320<span>+</span></strong><p>animais acolhidos</p></div>
         <div><strong>185</strong><p>adoções responsáveis</p></div>
         <div><strong>42</strong><p>voluntários ativos</p></div>
         <div><strong>100<span>%</span></strong><p>amor e dedicação</p></div>
       </div>
-      <p class="nota-dados">* Números ilustrativos para este projeto acadêmico fictício.</p>
     </section>
 
     <section class="secao sobre container" id="sobre">
@@ -91,7 +92,7 @@
       <div class="sobre-texto">
         <span class="sobretitulo">QUEM SOMOS</span>
         <h2>Mais que um abrigo.<br><em>Uma família.</em></h2>
-        <p class="texto-suave">O Patas do Bem é uma ONG fictícia criada com um propósito real: mostrar como o cuidado, o respeito e a adoção responsável podem transformar vidas.</p>
+        <p class="texto-suave">O Patas do Bem nasceu com um propósito: mostrar como o cuidado, o respeito e a adoção responsável podem transformar vidas.</p>
         <p>Nosso trabalho é acolher animais em situação de abandono, oferecer atendimento veterinário, promover a castração e aproximar cada bichinho de uma família preparada para amá-lo.</p>
 
         <ul class="lista-check">
@@ -189,6 +190,28 @@
           <p>Você não precisa adotar para transformar uma vida. Doe, seja voluntário ou compartilhe nossa causa.</p>
         </div>
 
+        <div class="conversor-doacao">
+          <h3>Veja o valor da sua contribuição</h3>
+          <p>Informe um valor em reais e confira a conversão para outras moedas.</p>
+
+          <label for="valor-doacao">Valor em reais (R$)</label>
+          <input
+            type="number"
+            id="valor-doacao"
+            min="1"
+            step="0.01"
+            placeholder="Ex.: 50,00"
+          >
+
+          <button type="button" id="calcular-doacao">
+            Consultar valores
+          </button>
+
+          <div id="resultado-doacao" aria-live="polite">
+            <p>Os valores convertidos aparecerão aqui.</p>
+          </div>
+        </div>
+
         <div class="formas-ajuda">
           <article>
             <span class="ajuda-icone">♡</span>
@@ -216,7 +239,7 @@
       <div class="contato-intro">
         <span class="sobretitulo">VAMOS CONVERSAR?</span>
         <h2>Uma mensagem<br>pode mudar <em>tudo.</em></h2>
-        <p>Quer adotar, ser voluntário ou saber mais sobre o projeto? Entre em contato com a equipe.</p>
+        <p>Quer adotar, ser voluntário ou saber mais sobre nossa causa? Entre em contato com a equipe.</p>
 
         <div class="contato-detalhe">
           <span>✉</span>
@@ -224,7 +247,7 @@
         </div>
         <div class="contato-detalhe">
           <span>⌖</span>
-          <div><strong>Onde estamos</strong><p>Projeto fictício — Cajazeiras, PB</p></div>
+          <div><strong>Onde estamos</strong><p>Cajazeiras, PB</p></div>
         </div>
       </div>
 
@@ -234,6 +257,30 @@
 
         <label for="email">Seu e-mail</label>
         <input id="email" name="email" type="email" placeholder="voce@exemplo.com">
+
+        <label for="cep">CEP</label>
+        <input
+          id="cep"
+          name="cep"
+          type="text"
+          placeholder="00000-000"
+          maxlength="9"
+          inputmode="numeric"
+        >
+
+        <label for="logradouro">Rua</label>
+        <input id="logradouro" name="logradouro" type="text" readonly>
+
+        <label for="bairro">Bairro</label>
+        <input id="bairro" name="bairro" type="text" readonly>
+
+        <label for="cidade">Cidade</label>
+        <input id="cidade" name="cidade" type="text" readonly>
+
+        <label for="estado">Estado</label>
+        <input id="estado" name="estado" type="text" readonly>
+
+        <p id="cep-feedback" aria-live="polite"></p>
 
         <label for="assunto">Como quer ajudar?</label>
         <select id="assunto" name="assunto">
@@ -248,7 +295,6 @@
         <textarea id="mensagem" name="mensagem" rows="4" placeholder="Escreva sua mensagem..."></textarea>
 
         <button class="botao botao-principal" type="button">Enviar mensagem <span>→</span></button>
-        <p class="form-aviso">Formulário ilustrativo: não envia dados.</p>
       </form>
     </section>
   </main>
@@ -263,7 +309,7 @@
       <a class="voltar-topo" href="#inicio">Voltar ao topo ↑</a>
     </div>
     <div class="container rodape-base">
-      <span>© 2026 Patas do Bem — Projeto acadêmico fictício.</span>
+      <span>© 2026 Patas do Bem — Cajazeiras, PB.</span>
       <span>Feito com <span class="coracao">♥</span> pelos animais.</span>
     </div>
   </footer>
